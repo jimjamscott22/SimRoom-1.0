@@ -1,6 +1,6 @@
 # SimRoom 1.0 Implementation Plan
 
-**Status:** Phase 2 in progress (Rooms 0 and 1 playable)  
+**Status:** Phase 2 in progress (Rooms 0 to 2 playable)  
 **Engine:** Unreal Engine 5.x  
 **Implementation:** Blueprint-first  
 **Primary Reference:** `docs/spec-sheet.md` and `simroom_project_blueprint.md`  
@@ -41,6 +41,8 @@ Content/
       BP_Button
       BP_PressurePlate
       BP_PushableBox
+      BP_TriggerRelay
+      BP_IndicatorLamp
     Puzzles/
       BP_LogicPuzzle
       BP_LogicNode
@@ -574,7 +576,6 @@ Recommended files to keep in sync:
 
 ## Immediate Next Steps
 
-1. Build a relay Blueprint that activates its targets only while all required inputs are active.
-2. Build Room 2 (`M_Room02_PlateCombination`) with at least two plates.
-3. Link Room 1 to Room 2 with `BP_LevelExit`.
-4. Build `BP_TimedDoor` and Room 3 (`M_Room03_TimedChallenge`).
+1. Build `BP_TimedDoor` with a visible countdown or warning.
+2. Build Room 3 (`M_Room03_TimedChallenge`) and tune the timer.
+3. Link Room 2 to Room 3 with `BP_LevelExit`.

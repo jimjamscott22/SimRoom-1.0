@@ -4,7 +4,22 @@
 
 ## Current Phase
 
-Phase 2: Core Puzzles. Rooms 0 and 1 are playable in sequence.
+Phase 2: Core Puzzles. Rooms 0, 1 and 2 are playable in sequence.
+
+## Room 2 (December 29, 2026)
+
+- `BP_TriggerRelay`: activates `LinkedTargets` only while at least `RequiredInputs` different sources are active. Set `RequiredInputs` to the number of inputs for "all", or 1 for "any". Invisible in game.
+- `BP_IndicatorLamp`: red when off, green when on. Each plate links to its own lamp beside the door as well as to the relay.
+- `M_Room02_PlateCombination`: two boxes, two plates, one door. Box A is pushed forward, box B sideways. One button resets both boxes.
+- Room 1 now leads to Room 2.
+
+Verified in play-in-editor with simulated key input:
+
+- Leaving Room 1 loads Room 2, and the HUD is recreated.
+- One plate alone lights its lamp and leaves the door closed.
+- Both plates open the door, and the player can walk out.
+- With one box placed, standing on the other plate opens the door, but it closes before the player can reach it.
+- The reset button returns both boxes, including from corners, and works repeatedly.
 
 ## Room 1 (December 29, 2026)
 
@@ -100,11 +115,11 @@ Result: Succeeded
 
 ## Resume Here
 
-Continue Phase 2 with Room 2:
+Continue Phase 2 with Room 3:
 
-1. Build a relay Blueprint that activates its targets only while all required inputs are active. A door opens on any single `Activate`, so two plates linked directly to one door would not require both.
-2. Build `M_Room02_PlateCombination` with at least two plates.
-3. Add a `BP_LevelExit` to Room 1. Its exit area is currently a dead end.
+1. Build `BP_TimedDoor`, which opens when activated and closes after a set time, with a visible countdown or warning.
+2. Build `M_Room03_TimedChallenge` with a short route from the button to the door, and tune the timer.
+3. Add a `BP_LevelExit` to Room 2. Its exit area is currently a dead end.
 
 ## Known Notes
 
