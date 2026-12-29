@@ -1,6 +1,6 @@
 # SimRoom 1.0 Implementation Plan
 
-**Status:** Phase 1 milestone reached (button opens door in Room 0)  
+**Status:** Phase 2 in progress (Rooms 0 and 1 playable)  
 **Engine:** Unreal Engine 5.x  
 **Implementation:** Blueprint-first  
 **Primary Reference:** `docs/spec-sheet.md` and `simroom_project_blueprint.md`  
@@ -574,7 +574,7 @@ Recommended files to keep in sync:
 
 ## Immediate Next Steps
 
-1. Build `BP_PushableBox`.
-2. Build `BP_PressurePlate`, linked to targets through the triggerable interface.
-3. Build Room 1 (`M_Room01_BoxBasics`) and verify the box-plate-door loop.
-4. Add room-to-room progression from Room 0 to Room 1.
+1. Build a relay Blueprint that activates its targets only while all required inputs are active.
+2. Build Room 2 (`M_Room02_PlateCombination`) with at least two plates.
+3. Link Room 1 to Room 2 with `BP_LevelExit`.
+4. Build `BP_TimedDoor` and Room 3 (`M_Room03_TimedChallenge`).

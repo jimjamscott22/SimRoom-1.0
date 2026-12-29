@@ -18,9 +18,9 @@ This is a learning project focused on mastering Unreal Engine's Blueprint system
 
 ## 🚀 Current Status
 
-**Phase:** Phase 1 (Foundation), core loop playable  
-**Completed Rooms:** Tutorial room (Room 0) playable; 0/5 puzzle rooms  
-**Core Mechanics Implemented:** Movement, interaction prompt, button → door
+**Phase:** Phase 2 (Core Puzzles)  
+**Completed Rooms:** Tutorial room (Room 0) and 1/5 puzzle rooms  
+**Core Mechanics Implemented:** Movement, interaction prompt, button → door, pushable box, pressure plate, room-to-room progression
 
 See [BLUEPRINT.md](BLUEPRINT.md) for detailed project roadmap.
 See [Development State](docs/dev-state.md) for the latest handoff notes.
@@ -32,8 +32,9 @@ See [Development State](docs/dev-state.md) for the latest handoff notes.
 - [x] Object interaction system with HUD prompt
 - [x] Button → door mechanics
 - [x] Room 0 (tutorial)
-- [ ] Pushable boxes
-- [ ] Pressure plates
+- [x] Room 1 (box basics)
+- [x] Pushable boxes
+- [x] Pressure plates
 - [ ] Timed doors
 - [ ] Visual programming puzzle
 

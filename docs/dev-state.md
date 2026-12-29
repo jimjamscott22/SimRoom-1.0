@@ -4,7 +4,23 @@
 
 ## Current Phase
 
-Phase 1: Foundation. Milestone reached: in Room 0 the player aims at a button, presses `E`, and the door opens.
+Phase 2: Core Puzzles. Rooms 0 and 1 are playable in sequence.
+
+## Room 1 (December 29, 2026)
+
+- `BP_PushableBox`: physics box. `Weight` (kg) is tunable per instance. Implements the triggerable interface, so any linked button resets it to its start position.
+- `BP_PressurePlate`: adds up the player's `PlayerWeight` and the mass of any physics object on it, and activates `LinkedTargets` while the total is at least `RequiredWeight`.
+- `BP_LevelExit`: opens the map named in `NextLevel` when the player enters. Does nothing if the name is `None`.
+- `M_Room01_BoxBasics`: box, plate and door in a straight line, a curb that stops the box on the plate, and a reset button. The door has `bCloseOnDeactivate` enabled.
+- Room 0 now leads to Room 1.
+
+Verified in play-in-editor with simulated key input:
+
+- Leaving Room 0 loads Room 1, and the HUD is recreated.
+- Pushing the box onto the plate opens the door and keeps it open; the player can walk out.
+- Holding forward for 4 seconds does not push the box past the plate.
+- The player alone opens the door only while standing on the plate, and cannot reach the door before it closes.
+- The reset button returns the box, including from a corner, and works repeatedly.
 
 ## Completed December 29, 2026
 
@@ -84,12 +100,11 @@ Result: Succeeded
 
 ## Resume Here
 
-Phase 2, starting with Room 1:
+Continue Phase 2 with Room 2:
 
-1. Build `BP_PushableBox`.
-2. Build `BP_PressurePlate`.
-3. Build `M_Room01_BoxBasics`.
-4. Add room-to-room progression. Room 0 currently ends in a closed exit area with no level transition.
+1. Build a relay Blueprint that activates its targets only while all required inputs are active. A door opens on any single `Activate`, so two plates linked directly to one door would not require both.
+2. Build `M_Room02_PlateCombination` with at least two plates.
+3. Add a `BP_LevelExit` to Room 1. Its exit area is currently a dead end.
 
 ## Known Notes
 
@@ -98,3 +113,5 @@ Phase 2, starting with Room 1:
 - The `Pause` input is mapped, but nothing handles it yet. The pause menu is planned for Phase 4.
 - Doors and buttons have no sound yet. Sound effects are planned for Phase 5.
 - The project remains Blueprint-first: the native code is a reusable base layer for editor-authored Blueprints.
+- `BP_LevelExit` stores the next map as a name, which Unreal does not track as a reference. Update `NextLevel` when renaming a map, and list the maps under Project Settings > Packaging before packaging a build.
+- Placed boxes keep their own copy of the physics settings. After changing damping on `BP_PushableBox`, check or replace boxes that are already placed.
