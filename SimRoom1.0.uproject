@@ -1,5 +1,6 @@
 {
 	"FileVersion": 3,
+	"EngineAssociation": "5.9",
 	"Category": "Games",
 	"Description": "First-person puzzle explorer built in Unreal Engine 5 with Blueprint-first systems.",
 	"Modules": [
@@ -7,6 +8,16 @@
 			"Name": "SimRoom",
 			"Type": "Runtime",
 			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ModelContextProtocol",
+			"Enabled": true
+		},
+		{
+			"Name": "AllToolsets",
+			"Enabled": true
 		}
 	],
 	"TargetPlatforms": [
