@@ -3,7 +3,7 @@
 A first-person puzzle game built in Unreal Engine where players escape a series of themed rooms by solving environmental and logic puzzles.
 
 ![Development Status](https://img.shields.io/badge/status-in%20development-yellow)
-![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.x-blue)
+![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.9-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## 🎮 About
@@ -18,9 +18,9 @@ This is a learning project focused on mastering Unreal Engine's Blueprint system
 
 ## 🚀 Current Status
 
-**Phase:** Planning & Foundation  
-**Completed Rooms:** 0/5  
-**Core Mechanics Implemented:** Native Phase 1 foundations added, pending Unreal compile and editor asset setup
+**Phase:** Phase 1 (Foundation), core loop playable  
+**Completed Rooms:** Tutorial room (Room 0) playable; 0/5 puzzle rooms  
+**Core Mechanics Implemented:** Movement, interaction prompt, button → door
 
 See [BLUEPRINT.md](BLUEPRINT.md) for detailed project roadmap.
 See [Development State](docs/dev-state.md) for the latest handoff notes.
@@ -28,9 +28,10 @@ See [Development State](docs/dev-state.md) for the latest handoff notes.
 ## 🎯 Features
 
 ### Implemented
-- [x] Native first-person movement and camera foundation
-- [x] Native object interaction system foundation
-- [x] Native button → door mechanics foundation
+- [x] First-person movement and camera
+- [x] Object interaction system with HUD prompt
+- [x] Button → door mechanics
+- [x] Room 0 (tutorial)
 - [ ] Pushable boxes
 - [ ] Pressure plates
 - [ ] Timed doors
@@ -51,7 +52,7 @@ See [Development State](docs/dev-state.md) for the latest handoff notes.
 
 ## 📋 Prerequisites
 
-- Unreal Engine 5.x (Download from [Epic Games Launcher](https://www.unrealengine.com/))
+- Unreal Engine 5.9 (Download from [Epic Games Launcher](https://www.unrealengine.com/))
 - Windows 10/11, macOS, or Linux
 - ~10GB free disk space
 - GPU: GTX 1060 / RX 580 or better recommended
@@ -66,11 +67,9 @@ See [Development State](docs/dev-state.md) for the latest handoff notes.
 
 2. Install Visual Studio 2022 C++ build tools if opening the C++ project for the first time
 
-3. Open `SimRoom1.0.uproject` with Unreal Engine
+3. Open `SimRoom10.uproject` with Unreal Engine
 
-4. See [Phase 1 Editor Setup](docs/phase-1-editor-setup.md) to create the Room 0 Blueprint assets
-
-5. Press **Play** in the editor to test current build
+4. Press **Play**. The project opens in Room 0 (`M_Room00_Tutorial`): aim at the button and press `E` to open the door
 
 ## 📁 Project Structure
 

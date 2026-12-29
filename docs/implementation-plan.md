@@ -1,10 +1,10 @@
 # SimRoom 1.0 Implementation Plan
 
-**Status:** Phase 1 foundation in progress  
+**Status:** Phase 1 milestone reached (button opens door in Room 0)  
 **Engine:** Unreal Engine 5.x  
 **Implementation:** Blueprint-first  
 **Primary Reference:** `docs/spec-sheet.md` and `simroom_project_blueprint.md`  
-**Last Updated:** May 14, 2026
+**Last Updated:** December 29, 2026
 
 ## Implementation Principles
 
@@ -574,9 +574,7 @@ Recommended files to keep in sync:
 
 ## Immediate Next Steps
 
-1. Finish installing Visual Studio C++ build tools.
-2. Compile `SimRoomEditor`.
-3. Create Blueprint children from the native Phase 1 classes.
-4. Create Room 0 and verify the button-door loop.
-5. Set default maps after `M_Room00_Tutorial` exists.
-6. Commit the foundation once the loop works in play-in-editor.
+1. Build `BP_PushableBox`.
+2. Build `BP_PressurePlate`, linked to targets through the triggerable interface.
+3. Build Room 1 (`M_Room01_BoxBasics`) and verify the box-plate-door loop.
+4. Add room-to-room progression from Room 0 to Room 1.

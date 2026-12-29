@@ -1,14 +1,29 @@
 # Development State
 
-**Last updated:** May 14, 2026
+**Last updated:** December 29, 2026
 
 ## Current Phase
 
-Phase 1: Foundation.
+Phase 1: Foundation. Milestone reached: in Room 0 the player aims at a button, presses `E`, and the door opens.
 
-Goal: create the smallest playable loop where the player aims at a button, presses `E`, and opens a door in Room 0.
+## Completed December 29, 2026
 
-## Completed Today
+- Upgraded to Unreal Engine 5.9 and enabled the Unreal MCP plugin.
+- Renamed the project file to `SimRoom10.uproject` (Unreal would not open a project name containing a `.`).
+- Created Blueprint children of the native classes: `BP_SimRoomGameMode`, `BP_SimRoomCharacter`, `BP_SimRoomPlayerController`, `BP_Door`, `BP_Button`.
+- Created `WBP_HUD` (crosshair and interaction prompt), added to the viewport by `BP_SimRoomPlayerController`.
+- Created `M_SimRoomSurface` and six material instances.
+- Built `M_Room00_Tutorial` and set it as the editor startup map and game default map.
+
+Verified in play-in-editor with simulated key input:
+
+- `E` does nothing when no interactable is in view.
+- The prompt appears when aiming at the button and disappears after it is used.
+- The closed door blocks the player; pressing the button opens it and the player can walk through.
+- Pressing `E` again after the one-shot button is used has no effect.
+- Jump works.
+
+## Completed May 14, 2026
 
 - Read the project roadmap and specs:
   - `docs/implementation-plan.md`
@@ -37,7 +52,7 @@ Goal: create the smallest playable loop where the player aims at a button, press
 - Added `docs/phase-1-editor-setup.md` with the Room 0 Blueprint/editor assembly steps.
 - Updated `README.md` to reflect native Phase 1 foundation progress.
 
-## Verification Status
+## Build Verification (May 14, 2026, UE 5.7)
 
 UnrealBuildTool was found through the installed Unreal Engine 5.7 path:
 
@@ -69,16 +84,17 @@ Result: Succeeded
 
 ## Resume Here
 
-1. Open `SimRoom1.0.uproject`.
-2. Create the Blueprint assets listed in `docs/phase-1-editor-setup.md`.
-3. Create `Content/Maps/M_Room00_Tutorial`.
-4. Place a player start, button, and door.
-5. Add the door actor to the button's `LinkedTargets`.
-6. Press Play and verify that `E` opens the door.
-7. Set `EditorStartupMap` and `GameDefaultMap` after `M_Room00_Tutorial` exists.
+Phase 2, starting with Room 1:
+
+1. Build `BP_PushableBox`.
+2. Build `BP_PressurePlate`.
+3. Build `M_Room01_BoxBasics`.
+4. Add room-to-room progression. Room 0 currently ends in a closed exit area with no level transition.
 
 ## Known Notes
 
-- Default map is intentionally not set yet because `M_Room00_Tutorial` does not exist as a `.umap`.
-- The current HUD is native canvas-based so Phase 1 has a prompt/crosshair before `WBP_HUD` exists.
+- `BP_SimRoomGameMode` uses the engine's plain `HUD` class so the native canvas HUD (`ASimRoomHUD`) does not draw on top of `WBP_HUD`.
+- `BP_InteractionComponent` was not created: `ASimRoomCharacter` already owns a native `InteractionComponent`.
+- The `Pause` input is mapped, but nothing handles it yet. The pause menu is planned for Phase 4.
+- Doors and buttons have no sound yet. Sound effects are planned for Phase 5.
 - The project remains Blueprint-first: the native code is a reusable base layer for editor-authored Blueprints.
