@@ -6,6 +6,35 @@
 
 Phase 2: Core Puzzles. Rooms 0, 1 and 2 are playable in sequence.
 
+## Resume Here
+
+Paused after Room 2. Room 3 has not been started.
+
+**Git state**
+
+- Room 2 is committed as `27ff4c7` on `feature/phase-2-room2`.
+- The branches are stacked: `main` ← `feature/phase-1-room0` ← `feature/phase-2-room1` ← `feature/phase-2-room2`. None of the feature branches are merged or pushed, and local `main` is one commit ahead of `origin/main`.
+- Start Room 3 on a new branch from `feature/phase-2-room2`, unless the stack has been merged to `main` first.
+
+**Next: Room 3**
+
+1. Build `BP_TimedDoor` as a child of `BP_Door`. It opens when activated and closes after a set time, with a visible countdown or warning. See "Timed Door System" in `docs/implementation-plan.md` and `docs/spec-sheet.md`.
+2. Build `M_Room03_TimedChallenge` with a short route from the button to the door, and tune the timer.
+3. Add a `BP_LevelExit` to Room 2 with `NextLevel` set to `M_Room03_TimedChallenge`. Room 2's exit area is currently a dead end.
+
+Watch for: the player must be able to retry. A `OneShot` button works only once, and a `Toggle` button sends `Deactivate` on every second press, which `BP_Door` ignores unless `bCloseOnDeactivate` is on. `BP_TimedDoor` needs to restart its timer on either signal, or the button needs a repeatable mode.
+
+**Still to check by hand**
+
+- Mouse look and pushing boxes at an angle. The simulated tests only covered straight pushes.
+- Playing Rooms 0 to 2 in one run. Each room link was tested separately.
+- Whether the "HOLD BOTH PLATES DOWN" sign in Room 2 is readable from the entrance. It looked faint in a screenshot.
+
+**Editor setup**
+
+- Open `SimRoom10.uproject` in Unreal Engine 5.9. The Unreal MCP server runs inside the editor at `http://127.0.0.1:8000/mcp`, so the editor must be open before Claude can use it.
+- If actor icons are missing in the viewport, press `G` to leave game view.
+
 ## Room 2 (December 29, 2026)
 
 - `BP_TriggerRelay`: activates `LinkedTargets` only while at least `RequiredInputs` different sources are active. Set `RequiredInputs` to the number of inputs for "all", or 1 for "any". Invisible in game.
@@ -112,14 +141,6 @@ Build result:
 ```text
 Result: Succeeded
 ```
-
-## Resume Here
-
-Continue Phase 2 with Room 3:
-
-1. Build `BP_TimedDoor`, which opens when activated and closes after a set time, with a visible countdown or warning.
-2. Build `M_Room03_TimedChallenge` with a short route from the button to the door, and tune the timer.
-3. Add a `BP_LevelExit` to Room 2. Its exit area is currently a dead end.
 
 ## Known Notes
 
