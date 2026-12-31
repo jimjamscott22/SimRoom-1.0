@@ -1,6 +1,6 @@
 # Development State
 
-**Last updated:** December 29, 2026
+**Last updated:** December 31, 2026
 
 ## Current Phase
 
@@ -13,7 +13,7 @@ Paused after Room 2. Room 3 has not been started.
 **Git state**
 
 - Room 2 is committed as `27ff4c7` on `feature/phase-2-room2`.
-- The branches are stacked: `main` ← `feature/phase-1-room0` ← `feature/phase-2-room1` ← `feature/phase-2-room2`. None of the feature branches are merged or pushed, and local `main` is one commit ahead of `origin/main`.
+- The branches are stacked: `main` ← `feature/phase-1-room0` ← `feature/phase-2-room1` ← `feature/phase-2-room2`. None of the feature branches are merged. `main` and `feature/phase-2-room2` are pushed to GitHub; the Room 0 and Room 1 branches exist only locally, but their commits are included in the pushed Room 2 branch.
 - Start Room 3 on a new branch from `feature/phase-2-room2`, unless the stack has been merged to `main` first.
 
 **Next: Room 3**
@@ -32,7 +32,7 @@ Watch for: the player must be able to retry. A `OneShot` button works only once,
 
 **Editor setup**
 
-- Open `SimRoom10.uproject` in Unreal Engine 5.9. The Unreal MCP server runs inside the editor at `http://127.0.0.1:8000/mcp`, so the editor must be open before Claude can use it.
+- Open `SimRoom10.uproject` in Unreal Engine 5.9. The Unreal MCP server runs inside the editor at `http://127.0.0.1:8000/mcp`, so the editor must be open before Claude Code (`.mcp.json`) or Codex (`.codex/config.toml`) can use it. Update both files if the port changes.
 - If actor icons are missing in the viewport, press `G` to leave game view.
 
 ## Room 2 (December 29, 2026)
