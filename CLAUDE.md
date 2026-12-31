@@ -1,0 +1,4 @@
+- Keep the Blueprint-first approach; use C++ only when a later requirement clearly needs it.
+- Start Room 3 on a new branch from `feature/phase-2-room2`, unless the stack has been merged to `main` first.
+- Keep Blueprint systems instance-configurable and communicate through interfaces where possible.
+- Create real gameplay assets in Unreal Editor as `.uasset` files, not by hand.
