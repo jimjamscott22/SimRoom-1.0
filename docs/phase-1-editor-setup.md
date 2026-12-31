@@ -1,6 +1,8 @@
 # Phase 1 Editor Setup
 
-This project now has native, Blueprintable C++ bases for the Phase 1 button-door loop.
+> **Completed December 29, 2026** on Unreal Engine 5.9. Room 0 and its Blueprints exist; this page is kept as a reference for how they were assembled.
+
+This project has native, Blueprintable C++ bases for the Phase 1 button-door loop.
 
 ## Build Prerequisite
 
@@ -11,7 +13,7 @@ Required component:
 - Visual Studio 2022 17.8 or later
 - MSVC v143 VS 2022 C++ x64/x86 build tools
 
-After installing the toolchain, open `SimRoom1.0.uproject` or run the Unreal build for `SimRoomEditor`.
+After installing the toolchain, open `SimRoom10.uproject` or run the Unreal build for `SimRoomEditor`.
 
 ## Native Classes Added
 
@@ -54,6 +56,6 @@ Content/Maps/M_Room00_Tutorial
 
 ## Current Config
 
-- Default game mode points to `/Script/SimRoom.SimRoomGameMode`.
+- Default game mode points to `/Game/Blueprints/Core/BP_SimRoomGameMode`.
 - Input mappings exist for WASD movement, mouse look, Space jump, `E` interact, and Escape pause.
-- Default map is still unset until `M_Room00_Tutorial` exists.
+- Editor startup map and game default map point to `/Game/Maps/M_Room00_Tutorial`.
